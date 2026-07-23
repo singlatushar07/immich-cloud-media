@@ -19,11 +19,23 @@ android {
     }
 
     defaultConfig {
-        applicationId = "codes.dreaming.cloudmedia"
+        applicationId = "dev.tusharsingla.immich_cloudmedia"
         minSdk = 34
         targetSdk = 36
         versionCode = (findProperty("app.versionCode") as String?)?.toIntOrNull() ?: 1
         versionName = (findProperty("app.versionName") as String?) ?: "1.0.0"
+    }
+
+    val releaseStoreFile = findProperty("IMMICH_CM_STORE_FILE") as String?
+    if (releaseStoreFile != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = findProperty("IMMICH_CM_STORE_PASSWORD") as String?
+                keyAlias = findProperty("IMMICH_CM_KEY_ALIAS") as String?
+                keyPassword = findProperty("IMMICH_CM_KEY_PASSWORD") as String?
+            }
+        }
     }
 
     buildTypes {
@@ -32,6 +44,9 @@ android {
             versionNameSuffix = "-DEBUG"
         }
         release {
+            if (releaseStoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
