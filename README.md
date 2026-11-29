@@ -1,5 +1,7 @@
 # Immich Cloud Photos
 
+> **Note:** This is a personal fork of [Dreaming-Codes/immich-cloud-media](https://github.com/Dreaming-Codes/immich-cloud-media) with album browsing fixed for current Immich servers. It installs as `dev.tusharsingla.immich_cloudmedia`.
+
 An Android Cloud Media Provider that integrates your self-hosted [Immich](https://immich.app/) server with the system photo picker. Browse and select your Immich photos and videos directly from any app that uses Android's built-in photo picker.
 
 <img height="720" alt="image" src="https://github.com/user-attachments/assets/df0bb0b6-d024-4592-99da-a2624c4cb46b" />
@@ -22,10 +24,10 @@ Or download the latest APK from the [Releases](https://github.com/Dreaming-Codes
 
 ```sh
 # Set Immich Cloud Photos as the cloud media provider
-adb shell device_config override mediaprovider allowed_cloud_providers codes.dreaming.cloudmedia
+adb shell device_config override mediaprovider allowed_cloud_providers dev.tusharsingla.immich_cloudmedia
 
 # For the debug build
-adb shell device_config override mediaprovider allowed_cloud_providers codes.dreaming.cloudmedia.debug
+adb shell device_config override mediaprovider allowed_cloud_providers dev.tusharsingla.immich_cloudmedia.debug
 ```
 
 3. Open any app's photo picker — your Immich library will appear as a cloud source.
